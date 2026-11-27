@@ -922,6 +922,11 @@ function mostrarFim() {
     document.getElementById('trajeto-titulo').textContent = t('trajetoTitulo');
     document.getElementById('trajeto-lista').innerHTML = ['trajetoP1', 'trajetoP2', 'trajetoP3'].map(k => `<li>${t(k)}</li>`).join('');
     document.getElementById('trajeto-nota').textContent = t('trajetoNota');
+    // distância: soma dos trechos entre os pontos da NASA (sem o que veio depois do último ponto)
+    const dist = rotaReal ? rotaReal.slice(1).reduce((soma, p, i) => soma + Math.hypot(p[2] - rotaReal[i][2], p[3] - rotaReal[i][3]), 0) : 0;
+    const elDist = document.getElementById('trajeto-distancia');
+    elDist.hidden = !rotaReal;
+    if (rotaReal) elDist.innerHTML = t('trajetoDistancia', { km: (dist / 1000).toFixed(1) });
   }
   document.getElementById('aprendeu-titulo').textContent = t('aprendeuTitulo');
   document.getElementById('fatos').innerHTML = ['fato1', 'fato2', 'fato3', 'fato4', 'fato5'].map(k => `<li>${t(k)}</li>`).join('');
